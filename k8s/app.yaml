@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notebook-app
+  namespace: notebook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notebook-app
+  template:
+    metadata:
+      labels:
+        app: notebook-app
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8080"
+    spec:
+      containers:
+        - name: app
+          image: notebook-app:lab4
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: notebook-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notebook-app
+  namespace: notebook
+spec:
+  type: NodePort
+  selector:
+    app: notebook-app
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080

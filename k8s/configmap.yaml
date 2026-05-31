@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: notebook-config
+  namespace: notebook
+data:
+  APP_ADDR: ":8080"
+  DATABASE_URL: postgres://notebook:notebook@postgres:5432/notebook?sslmode=disable
+  JWT_SECRET: dev-secret-change-me
